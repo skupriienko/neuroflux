@@ -42,8 +42,9 @@ life-entropy-fractal-plasticity = "life_entropy_fractal_plasticity.cli:main"
 life-entropy-fractal-plasticity-mcp = "life_entropy_fractal_plasticity.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/life-entropy-fractal-plasticity"
-Repository = "https://github.com/skupriienko/life-entropy-fractal-plasticity.git"
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/life-entropy-fractal-plasticity"
+Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
 Issues = "https://github.com/skupriienko/life-entropy-fractal-plasticity/issues"
 
 [tool.setuptools.packages.find]

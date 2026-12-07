@@ -21,3 +21,7 @@ mutants/
 *.sqlite3
 
 rust/target/
+
+# Standardized Python / Rust / Test ignores
+target/
+.env
