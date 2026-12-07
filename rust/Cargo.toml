@@ -1,0 +1,10 @@
+[package]
+name = "life_entropy_core"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+description = "Safe Rust core for life-entropy-fractal-plasticity"
+
+[lib]
+name = "life_entropy_core"
+path = "src/lib.rs"

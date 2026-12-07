@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "life-entropy-fractal-plasticity"
+version = "1.0.0"
+description = "Zero-dependency BWI Personal-Systems Suite: Life Entropy Monitor, Fractal Habit Builder, Neuroplasticity Myelination Tracker, and Kaizen-Orbit Scheduler (with Rust core parity)"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "MIT"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+keywords = [
+  "entropy",
+  "habits",
+  "neuroplasticity",
+  "kaizen",
+  "shannon",
+  "rust",
+  "mcp"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Rust",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.scripts]
+life-entropy-fractal-plasticity = "life_entropy_fractal_plasticity.cli:main"
+life-entropy-fractal-plasticity-mcp = "life_entropy_fractal_plasticity.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/life-entropy-fractal-plasticity"
+Repository = "https://github.com/skupriienko/life-entropy-fractal-plasticity.git"
+Issues = "https://github.com/skupriienko/life-entropy-fractal-plasticity/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+life_entropy_fractal_plasticity = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-v --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "S"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+disallow_untyped_defs = true
