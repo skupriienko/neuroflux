@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from life_entropy_fractal_plasticity.engine import (
+from neuroflux.engine import (
     analyze_life_entropy,
     compute_kaizen_orbit,
     evaluate_fractal_habits,
@@ -11,15 +11,15 @@ from life_entropy_fractal_plasticity.engine import (
     shannon_entropy_normalized,
     track_neuroplasticity,
 )
-from life_entropy_fractal_plasticity.license_guard import LicenseStatus, check_license
-from life_entropy_fractal_plasticity.models import (
+from neuroflux.license_guard import LicenseStatus, check_license
+from neuroflux.models import (
     EntropyReport,
     FractalHabitReport,
     KaizenOrbitReport,
     PlasticityReport,
 )
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "EntropyReport",

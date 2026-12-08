@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for life-entropy-fractal-plasticity."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for neuroflux."""
 
 from __future__ import annotations
 
@@ -6,8 +6,8 @@ import json
 import sys
 from typing import Any, TextIO
 
-from life_entropy_fractal_plasticity import __version__
-from life_entropy_fractal_plasticity.engine import (
+from neuroflux import __version__
+from neuroflux.engine import (
     analyze_life_entropy,
     compute_kaizen_orbit,
     evaluate_fractal_habits,
@@ -120,7 +120,7 @@ def handle_request(msg: dict[str, Any]) -> dict[str, Any] | None:
             {
                 "protocolVersion": PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
-                "serverInfo": {"name": "life-entropy-fractal-plasticity", "version": __version__},
+                "serverInfo": {"name": "neuroflux", "version": __version__},
             },
         )
 
@@ -187,7 +187,7 @@ def serve_stdio(stdin: TextIO = sys.stdin, stdout: TextIO = sys.stdout) -> int:
 
 
 def main() -> int:
-    """Entry point for life-entropy-fractal-plasticity-mcp."""
+    """Entry point for neuroflux-mcp."""
     return serve_stdio()
 
 

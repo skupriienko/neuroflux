@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from life_entropy_fractal_plasticity import cli
-from life_entropy_fractal_plasticity.mcp_server import PROTOCOL_VERSION, serve_stdio
+from neuroflux import cli
+from neuroflux.mcp_server import PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

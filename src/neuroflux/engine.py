@@ -5,7 +5,7 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from life_entropy_fractal_plasticity.models import (
+from neuroflux.models import (
     EntropyReport,
     FractalHabitReport,
     KaizenOrbitReport,

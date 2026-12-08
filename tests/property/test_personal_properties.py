@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from life_entropy_fractal_plasticity.engine import (
+from neuroflux.engine import (
     compute_kaizen_orbit,
     fractal_habit_resilience,
     myelination_level,

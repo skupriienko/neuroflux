@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "life-entropy-fractal-plasticity"
-version = "1.0.0"
-description = "Zero-dependency BWI Personal-Systems Suite: Life Entropy Monitor, Fractal Habit Builder, Neuroplasticity Myelination Tracker, and Kaizen-Orbit Scheduler (with Rust core parity)"
+name = "neuroflux"
+version = "1.0.1"
+description = "Spot neglected life/work domains, habit-tree collapse, and skill plateaus early with normalized Shannon entropy, fractal habit resilience, myelination plasticity curves, and Kaizen-Orbit review scheduling."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -38,20 +38,20 @@ classifiers = [
 dependencies = []
 
 [project.scripts]
-life-entropy-fractal-plasticity = "life_entropy_fractal_plasticity.cli:main"
-life-entropy-fractal-plasticity-mcp = "life_entropy_fractal_plasticity.mcp_server:main"
+neuroflux = "neuroflux.cli:main"
+neuroflux-mcp = "neuroflux.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/life-entropy-fractal-plasticity"
+Repository = "https://github.com/skupriienko/neuroflux"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/life-entropy-fractal-plasticity/issues"
+Issues = "https://github.com/skupriienko/neuroflux/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-life_entropy_fractal_plasticity = ["py.typed"]
+neuroflux = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"
@@ -74,3 +74,7 @@ python_version = "3.11"
 strict = true
 warn_unused_configs = true
 disallow_untyped_defs = true
+
+[tool.mutmut]
+paths_to_mutate = ["src/neuroflux"]
+tests_dir = ["tests"]

@@ -5,7 +5,7 @@ from __future__ import annotations
 import io
 import json
 
-from life_entropy_fractal_plasticity.engine import (
+from neuroflux.engine import (
     analyze_life_entropy,
     compute_kaizen_orbit,
     evaluate_fractal_habits,
@@ -13,7 +13,7 @@ from life_entropy_fractal_plasticity.engine import (
     shannon_entropy_normalized,
     track_neuroplasticity,
 )
-from life_entropy_fractal_plasticity.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
+from neuroflux.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
 
 
 def test_fuzz_nan_inf_and_empty_inputs_never_crash() -> None:

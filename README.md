@@ -1,72 +1,103 @@
-# Life Entropy & Fractal Plasticity
+# neuroflux
 
-Personal-systems telemetry suite for Shannon life-domain entropy, fractal habit resilience, neuroplasticity myelination, and Kaizen-Orbit scheduling.
+![Version](https://img.shields.io/badge/version-1.0.1-blue.svg) [![CI](https://github.com/skupriienko/neuroflux/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/neuroflux/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg) ![Rust Core](https://img.shields.io/badge/rust-pure%20safe%20core-orange.svg)
 
-[![CI](https://github.com/skupriienko/life-entropy-fractal-plasticity/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/life-entropy-fractal-plasticity/actions/workflows/ci.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Safe Rust](https://img.shields.io/badge/rust-%23![forbid(unsafe__code)]-DEA584.svg?logo=rust&logoColor=black)](rust/Cargo.toml) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg)](pyproject.toml) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg)](https://modelcontextprotocol.io/) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
-
-## Why It Exists & First-Principles Architecture
-
-High-output engineers and researchers often over-index on a single workstream until burnout or skill decay sets in. `life-entropy-fractal-plasticity` models personal time allocation, habit trees, focused practice sessions, and spaced-repetition orbits using information theory and exponential decay dynamics—delivering reproducible JSON diagnostics with zero external runtime dependencies and Pure Safe Rust parity.
-
-| Module | Responsibility |
-| :--- | :--- |
-| `engine.py` | Core Python engine with Rust parity for Shannon entropy, fractal habit scoring, myelination curves, and Kaizen orbits |
-| `models.py` | Typed dataclasses (`EntropyReport`, `FractalHabitReport`, `PlasticityReport`, `KaizenOrbitReport`) |
-| `cli.py` | CLI with `entropy`, `habits`, `plasticity`, `orbit`, and `healthcheck` subcommands |
-| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing 4 analytical tools |
-| `license_guard.py` | MIT open-source license status helper |
-| `rust/` | Pure Safe Rust (`#![forbid(unsafe_code)]`) core worker with deterministic Python parity |
+Personal and team routines erode silently when time allocation skews, micro-habits collapse, or skill acquisition hits a plateau. `neuroflux` measures normalized Shannon life entropy, fractal habit-tree resilience, myelination plasticity curves, and Kaizen-Orbit review schedules with a Pure Safe Rust core.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/life-entropy-fractal-plasticity.git"
+pip install -e . --no-build-isolation --no-deps
 ```
 
-Optional Pure Safe Rust worker build:
+Optional Pure Safe Rust core build (falls back to exact-parity pure Python automatically):
 
 ```bash
-cargo build --release --manifest-path rust/Cargo.toml
+cargo build --manifest-path rust/Cargo.toml --release
 ```
 
-## CLI Quickstart
+## Verified Quickstart
 
-```bash
-python -m life_entropy_fractal_plasticity.cli entropy domains.json --threshold 0.10 --json
-python -m life_entropy_fractal_plasticity.cli habits habits.json --decay 0.8 --json
-python -m life_entropy_fractal_plasticity.cli plasticity sessions.json --json
-python -m life_entropy_fractal_plasticity.cli orbit skills.json --json
-```
-
-## Python API Quickstart
+### Python API (`examples/quickstart.py`)
 
 ```python
-from life_entropy_fractal_plasticity import (
+"""Quickstart example for neuroflux."""
+from neuroflux import (
     analyze_life_entropy,
-    evaluate_fractal_habits,
-    myelination_level,
     compute_kaizen_orbit,
+    evaluate_fractal_habits,
+    track_neuroplasticity,
 )
 
-entropy_report = analyze_life_entropy({"engineering": 32.0, "health": 8.0, "reading": 5.0})
-myelin = myelination_level([{"hours": 2.0, "focus": 0.9}, {"hours": 1.5, "focus": 0.85}])
+
+def main() -> None:
+    entropy = analyze_life_entropy({"deep_work": 25.0, "health": 10.0, "rest": 12.0})
+    assert 0.0 <= entropy.normalized_entropy <= 1.0
+
+    habits = evaluate_fractal_habits({"name": "daily", "completions": [True, True, False, True], "children": []})
+    assert 0.0 <= habits.macro_resilience <= 1.0
+
+    plast = track_neuroplasticity([{"hours": 2.0, "focus": 0.9}, {"hours": 3.0, "focus": 0.85}])
+    assert plast.effective_hours > 0.0
+
+    orbit = compute_kaizen_orbit(entropy=entropy.normalized_entropy, drift=0.2)
+    assert orbit.perigee_days >= 1
+    print("neuroflux quickstart passed:", round(entropy.normalized_entropy, 3), orbit.recommended_mode)
+
+
+if __name__ == "__main__":
+    main()
 ```
 
-## MCP Server Configuration
+Run the verified example:
 
-`life-entropy-fractal-plasticity` ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing: `life_entropy_analyze`, `fractal_habit_score`, `neuroplasticity_track`, `kaizen_orbit_schedule`.
+```bash
+python examples/quickstart.py
+```
+
+### CLI
+
+```bash
+neuroflux --help
+```
+
+Available subcommands: `entropy`, `habits`, `plasticity`, `orbit`, `healthcheck`
+
+### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "life-entropy-fractal-plasticity": {
-      "command": "life-entropy-fractal-plasticity-mcp",
+    "neuroflux": {
+      "command": "neuroflux-mcp",
       "args": []
     }
   }
 }
 ```
 
+## Technical Architecture & Specialist Reference
+
+Full technical specification: [docs/spec.md](docs/spec.md)
+
+- `engine.py` — `analyze_life_entropy`, `evaluate_fractal_habits`, `track_neuroplasticity`, `compute_kaizen_orbit`.
+- `rust/` — Pure Safe Rust core (`life_entropy_core`) with exact Python fallback parity.
+
+### Verification
+
+```bash
+pytest -q
+cargo test --manifest-path rust/Cargo.toml -q
+```
+
+## When NOT to Use
+
+Do not use `neuroflux` as a medical/neurological diagnostic tool or clinical habit-therapy platform.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
+
 ## License
 
-Licensed under **MIT**. See [LICENSE](LICENSE) for full terms.
+Licensed under **MIT**. See [LICENSE](LICENSE) for details.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from life_entropy_fractal_plasticity.engine import (
+from neuroflux.engine import (
     analyze_life_entropy,
     compute_kaizen_orbit,
     evaluate_fractal_habits,
@@ -11,7 +11,7 @@ from life_entropy_fractal_plasticity.engine import (
     shannon_entropy_normalized,
     track_neuroplasticity,
 )
-from life_entropy_fractal_plasticity.license_guard import check_license
+from neuroflux.license_guard import check_license
 
 
 def test_life_entropy_uniform_vs_neglected() -> None:

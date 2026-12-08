@@ -1,4 +1,4 @@
-"""Command-line interface for life-entropy-fractal-plasticity."""
+"""Command-line interface for neuroflux."""
 
 from __future__ import annotations
 
@@ -7,8 +7,8 @@ import json
 import sys
 from pathlib import Path
 
-from life_entropy_fractal_plasticity import __version__
-from life_entropy_fractal_plasticity.engine import (
+from neuroflux import __version__
+from neuroflux.engine import (
     analyze_life_entropy,
     compute_kaizen_orbit,
     evaluate_fractal_habits,
@@ -18,7 +18,7 @@ from life_entropy_fractal_plasticity.engine import (
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="life-entropy-fractal-plasticity",
+        prog="neuroflux",
         description="BWI Personal-Systems Suite: Life Entropy, Fractal Habits, Neuroplasticity, Kaizen-Orbit",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -50,7 +50,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entry point for life-entropy-fractal-plasticity CLI."""
+    """Entry point for neuroflux CLI."""
     parser = _build_parser()
     args = parser.parse_args(argv)
 
@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> int:
         if args.as_json:
             print(json.dumps(payload))
         else:
-            print(f"life-entropy-fractal-plasticity {__version__} OK")
+            print(f"neuroflux {__version__} OK")
         return 0
 
     if args.command == "orbit":

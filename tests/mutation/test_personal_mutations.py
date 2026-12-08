@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from life_entropy_fractal_plasticity.engine import (
+from neuroflux.engine import (
     analyze_life_entropy,
     evaluate_fractal_habits,
     track_neuroplasticity,

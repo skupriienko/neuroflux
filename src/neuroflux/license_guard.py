@@ -1,4 +1,4 @@
-"""MIT open-source license status for life-entropy-fractal-plasticity."""
+"""MIT open-source license status for neuroflux."""
 
 from __future__ import annotations
 
