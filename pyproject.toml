@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=84.2.1"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "neuroflux"
-version = "1.0.1"
+version = "1.0.2"
 description = "Spot neglected life/work domains, habit-tree collapse, and skill plateaus early with normalized Shannon entropy, fractal habit resilience, myelination plasticity curves, and Kaizen-Orbit review scheduling."
 readme = "README.md"
 authors = [

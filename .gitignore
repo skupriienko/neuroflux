@@ -25,3 +25,7 @@ rust/target/
 # Standardized Python / Rust / Test ignores
 target/
 .env
+
+*$py.class
+htmlcov/
+venv/
