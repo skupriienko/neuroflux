@@ -22,6 +22,7 @@ cargo build --manifest-path rust/Cargo.toml --release
 
 ```python
 """Quickstart example for neuroflux."""
+
 from neuroflux import (
     analyze_life_entropy,
     compute_kaizen_orbit,

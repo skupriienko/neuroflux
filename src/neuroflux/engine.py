@@ -94,12 +94,7 @@ def evaluate_fractal_habits(
 
 def myelination_level(effective_hours: float, *, rate_k: float = 0.05) -> float:
     """Compute myelination curve S(t) = 1 - exp(-k * effective_hours) (Rust parity)."""
-    if (
-        not math.isfinite(effective_hours)
-        or not math.isfinite(rate_k)
-        or effective_hours <= 0.0
-        or rate_k <= 0.0
-    ):
+    if not math.isfinite(effective_hours) or not math.isfinite(rate_k) or effective_hours <= 0.0 or rate_k <= 0.0:
         return 0.0
     return max(0.0, min(1.0, 1.0 - math.exp(-rate_k * effective_hours)))
 
