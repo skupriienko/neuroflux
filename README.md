@@ -2,7 +2,14 @@
 
 ![Version](https://img.shields.io/badge/version-1.0.1-blue.svg) [![CI](https://github.com/skupriienko/neuroflux/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/neuroflux/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg) ![Rust Core](https://img.shields.io/badge/rust-pure%20safe%20core-orange.svg)
 
+`neuroflux` is a zero-dependency deterministic CLI, Python SDK, and Stdio MCP tool designed for reproducible local verification with zero external telemetry.
+
+## The Problem
 Personal and team routines erode silently when time allocation skews, micro-habits collapse, or skill acquisition hits a plateau. `neuroflux` measures normalized Shannon life entropy, fractal habit-tree resilience, myelination plasticity curves, and Kaizen-Orbit review schedules with a Pure Safe Rust core.
+
+```
+Hours / Habits -> [Shannon Entropy] -> [Fractal Resilience] -> [Plasticity + Kaizen Orbit]
+```
 
 ## Installation
 
@@ -16,7 +23,9 @@ Optional Pure Safe Rust core build (falls back to exact-parity pure Python autom
 cargo build --manifest-path rust/Cargo.toml --release
 ```
 
-## Verified Quickstart
+## Quickstart
+
+Deterministic `neuroflux` workflows and examples for **Quickstart** are documented below.
 
 ### Python API (`examples/quickstart.py`)
 
@@ -90,6 +99,17 @@ Full technical specification: [docs/spec.md](docs/spec.md)
 pytest -q
 cargo test --manifest-path rust/Cargo.toml -q
 ```
+
+## Competitive Comparison Matrix
+
+| Capability | `neuroflux` | Habit Trackers | Spreadsheets | Learning Logs |
+| :--- | :--- | :--- | :--- | :--- |
+| Normalized Shannon entropy | Built-in | None | Manual formula | None |
+| Fractal habit-tree resilience | Built-in | Flat streaks | Manual | None |
+| Kaizen-Orbit review cadence | Deterministic | Fixed reminders | Manual | Manual |
+| Pure Safe Rust + MCP stdio | Yes | Mobile/Cloud | Local file | App-only |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for details.
 
 ## When NOT to Use
 
