@@ -1,4 +1,4 @@
-"""BWI Personal-Systems Suite: Life Entropy, Fractal Habits, Neuroplasticity, Kaizen-Orbit."""
+"""Personal-Systems Suite: Life Entropy, Fractal Habits, Neuroplasticity, Kaizen-Orbit."""
 
 from __future__ import annotations
 

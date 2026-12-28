@@ -19,7 +19,7 @@ from neuroflux.engine import (
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="neuroflux",
-        description="BWI Personal-Systems Suite: Life Entropy, Fractal Habits, Neuroplasticity, Kaizen-Orbit",
+        description="Personal-Systems Suite: Life Entropy, Fractal Habits, Neuroplasticity, Kaizen-Orbit",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = parser.add_subparsers(dest="command", required=True)

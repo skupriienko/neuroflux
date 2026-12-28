@@ -1,6 +1,6 @@
 ---
 name: neuroflux
-description: Zero-dependency BWI Personal-Systems Suite: Life Entropy Monitor, Fractal Habit Builder, Neuroplasticity Myelination Tracker, and Kaizen-Orbit Scheduler (with Rust core parity).
+description: Zero-dependency Personal-Systems Suite: Life Entropy Monitor, Fractal Habit Builder, Neuroplasticity Myelination Tracker, and Kaizen-Orbit Scheduler (with Rust core parity).
 ---
 
 # Skill: Life Entropy + Fractal Habits + Neuroplasticity + Kaizen-Orbit
