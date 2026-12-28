@@ -1,97 +1,114 @@
-# neuroflux — Architecture
+# `neuroflux` Architecture (`v1.0.1`)
 
-## Overview
+`neuroflux` is a zero-dependency deterministic CLI, Python SDK, and `stdio` MCP tool backed by a Pure Safe Rust core (`#![forbid(unsafe_code)]`). It prevents silent erosion of personal and engineering routines by computing four quantitative signals: **normalized Shannon life entropy** (`analyze_life_entropy`), **fractal habit-tree resilience** (`evaluate_fractal_habits`), **myelination plasticity curves** (`track_neuroplasticity`), and **Kaizen-Orbit review schedules** (`compute_kaizen_orbit`).
 
-`neuroflux` computes normalized Shannon life entropy, fractal habit-tree resilience, myelination plasticity curves, and Kaizen-Orbit review cadences. It ships a Python API, CLI (`neuroflux`), stdio JSON-RPC 2.0 MCP server (`neuroflux-mcp`), and an optional Pure Safe Rust core (`life_entropy_core`) with exact Python fallback parity.
+## 1. Four-Stage Routine Telemetry Pipeline
 
-## Pipeline
-
-```
-Time / Habit Tree / Practice Logs -> engine.py -> [life_entropy_core | Python fallback] -> CLI / MCP
-```
-
-- `engine.py`: `analyze_life_entropy`, `evaluate_fractal_habits`, `track_neuroplasticity`, `compute_kaizen_orbit`.
-- `rust/`: Pure Safe Rust core crate (`life_entropy_core`).
-
-## FMEA (Failure Mode and Effects Analysis)
-
-| ID | Failure Mode | Effect | S | O | D | RPN | Mitigation |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| F1 | Rust core not built | Native path skipped | 3 | 4 | 1 | 12 | Automatic pure-Python fallback |
-| F2 | Zero total hours in entropy input | Division by zero | 5 | 2 | 1 | 10 | Guard zero-sum distributions before `log` |
-| F3 | Empty completion array in habit tree | NaN resilience score | 4 | 2 | 1 | 8 | Default safely for empty leaf arrays |
-
-## Verification
-
-- Specification: [`docs/spec.md`](spec.md)
-- Tests: `pytest -q` and `cargo test --manifest-path rust/Cargo.toml -q`
-## Detailed Architecture: `neuroflux`
-
-### Dual-Plane Execution Pipeline
 ```text
-+-------------------------------------------------------------------+
-|  Caller Layer: CLI (`neuroflux`) | Python API | MCP (`neuroflux-mcp`)   |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Plane 1: Input Validation & Schema Normalization                 |
-|  - Strict typed contracts, empty-input guards, range bounds       |
-|  - Zero-egress local execution (no external network telemetry)    |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Plane 2: Deterministic Core Engine                               |
-|  - Reproducible pure-Python stdlib (and Safe Rust where present)  |
-|  - Identical output for identical input across OS/Python versions |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Output Layer: Typed Report | JSON | Non-Zero CI Exit Codes       |
-+-------------------------------------------------------------------+
+  Hours Allocation Dict | Habit Completion Tree | Focus Session List
+          |                        |                      |
+          v                        v                      v
+  analyze_life_entropy()  evaluate_fractal_habits()  track_neuroplasticity()
+  (normalized Shannon H   (macro_resilience across   (effective_hours weighted
+   in [0.0, 1.0])          recursive children)        by focus quality)
+          |                        |                      |
+          +------------------------+----------------------+
+                                   |
+                                   v
+                   compute_kaizen_orbit(entropy, drift)
+                   (perigee_days, recommended_mode)
+                                   |
+                                   v
+     Pure Safe Rust Core (rust/Cargo.toml)  <-->  Exact-Parity Python Fallback
 ```
 
-### Module Boundaries & Parity Invariants
-- **Input Plane:** Parses CLI flags, JSON/YAML payloads, or MCP tool calls into validated domain models before computation.
-- **Engine Plane:** Performs pure, side-effect-free calculations with explicit boundary guards and deterministic ordering.
-- **Transport Plane:** Exposes identical semantics across Python API, CLI subcommands, and Stdio JSON-RPC 2.0 MCP tools.
-- **Zero-Egress Guarantee:** No outbound network calls, cloud uploads, or telemetry beacons during validation or analysis.
-- **Fallback Parity:** Where an optional Pure Safe Rust accelerator exists, the pure-Python path maintains exact contract parity.
+## 2. Core Components & Real API Surface
 
-### Operational Flow
-1. Receive structured input via CLI, Python SDK, or MCP JSON-RPC `tools/call`.
-2. Normalize fields, validate preconditions, and reject malformed payloads early.
-3. Execute deterministic analysis or gate evaluation.
-4. Emit structured JSON or typed dataclasses with reproducible diagnostics.
-5. Return exit code `0` on clean pass or non-zero on gate violation / invalid input.
-
-### Benchmarks & Performance Envelope
-| Operation Class | Runtime Target | Memory Profile | Determinism |
+| Surface | Symbol / Signature | Purpose | Invariant |
 | :--- | :--- | :--- | :--- |
-| Single-payload validation | `< 5 ms` (local stdlib) | O(n) bounded | 100% deterministic |
-| Batch directory/list scan | Linear in input size | Streaming / bounded | Order-invariant |
-| MCP stdio round-trip | `< 10 ms` overhead | Stateless per call | Exact JSON-RPC 2.0 |
+| **Entropy Analyzer** | `neuroflux.analyze_life_entropy(hours_dict)` | Computes normalized Shannon entropy of time allocation | `0.0 <= normalized_entropy <= 1.0` |
+| **Fractal Habits** | `neuroflux.evaluate_fractal_habits(tree)` | Evaluates recursive habit-tree `macro_resilience` | `0.0 <= macro_resilience <= 1.0` |
+| **Plasticity Tracker** | `neuroflux.track_neuroplasticity(sessions)` | Computes focus-weighted `effective_hours` | `effective_hours >= 0.0` |
+| **Kaizen Orbit** | `neuroflux.compute_kaizen_orbit(entropy, drift)` | Schedules next review (`perigee_days`, `recommended_mode`) | `perigee_days >= 1` |
+| **Rust Core** | `rust/Cargo.toml` (`#![forbid(unsafe_code)]`) | Pure Safe Rust acceleration | Exact-parity Python fallback |
+| **Example** | `examples/quickstart.py` | End-to-end deterministic verification | Zero network calls |
 
-### AIAG-VDA FMEA (Failure Modes & Effects Analysis)
-| # | Failure Mode | Effect | S | O | D | RPN | Mitigation |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | Empty or missing input payload | Crash or misleading pass | 6 | 3 | 2 | 36 | Explicit precondition guard with typed error |
-| 2 | Out-of-range numeric parameter | Skewed score / NaN | 7 | 3 | 3 | 63 | Validate bounds before normalization/division |
-| 3 | Non-UTF-8 or malformed JSON/text | Unhandled decode exception | 5 | 3 | 2 | 30 | Strict UTF-8 / JSON parse boundary with clean message |
-| 4 | Unbounded graph/tree traversal | High latency or recursion limit | 7 | 2 | 2 | 28 | Visited-set tracking and explicit depth caps |
-| 5 | Optional Rust binary unavailable | Degraded throughput | 3 | 4 | 2 | 24 | Seamless exact-parity pure-Python fallback |
-| 6 | MCP response exceeds character cap | Truncated agent context | 5 | 3 | 2 | 30 | Bounded summary serialization |
+## 3. Why Shannon Entropy + Fractal Resilience?
 
-### Verification Checklist
-- [x] Zero external Python runtime dependencies (where applicable)
-- [x] Deterministic output across repeated invocations
-- [x] Documented `When NOT to Use` boundaries in `README.md`
-- [x] Stdio MCP / CLI / API contract alignment
+Single-habit streak counters break catastrophically on one missed day and ignore overall time-allocation skew. Measuring **normalized Shannon entropy** across categories (`deep_work`, `health`, `rest`) surfaces imbalance before burnout hits, while **fractal habit-tree evaluation** models nested micro-habits so a single slip does not collapse macro resilience.
 
-### Security & Privacy Posture
-- All processing happens strictly in-memory or on explicitly requested local paths.
-- No credentials, API keys, or external endpoints are required for core execution.
-- Safe defaults fail closed on invalid schema inputs rather than silently coercing.
-- Suitable for air-gapped CI/CD runners and local developer workstations.
+## 4. AIAG-VDA FMEA Controls
+
+| Failure Mode | Potential Effect | Severity | Detection / Control | Mitigation |
+| :--- | :--- | :-: | :--- | :--- |
+| Negative/zero hours in allocation | Domain error in `log(p)` | Medium | Input validation before entropy | Skip zero weights safely |
+| All-or-nothing streak collapse | Abandoned routine after 1 miss | Medium | `evaluate_fractal_habits()` tree | Compute partial `macro_resilience` |
+| Raw hours mistaken for deep work | Inflated progress tracking | Medium | `track_neuroplasticity()` focus weight | Output `effective_hours` |
+| Review interval collapses to `0` | Alert fatigue | Low | `perigee_days >= 1` bound | Clamp minimum orbit interval |
+| Missing Rust binary | Broken import | Low | Automatic Python fallback | Zero-dependency execution |
+| Rust vs Python float drift | Different entropy/orbit outputs | High | Dual-kernel parity tests | Identical IEEE-754 formulas |
+| External leakage of personal logs | Privacy violation | High | 100% local offline execution | Zero network egress |
+| Deeply nested habit tree | Stack depth issue | Low | Bounded recursion / validation | Handle empty `children` cleanly |
+
+## 5. Design Trade-Offs
+
+- **Why pure local math instead of cloud trackers (`RescueTime`)?** Personal time-allocation and habit histories are deeply sensitive; local deterministic computation guarantees zero telemetry and zero subscription lock-in.
+- **Why optional Pure Safe Rust?** Accelerates large batch simulations while keeping `pip install -e . --no-build-isolation --no-deps` instant on any Python `3.11+` machine.
+- **Why `compute_kaizen_orbit`?** Adapts review cadence dynamically—tightening `perigee_days` when entropy or drift rises and relaxing when routines stay stable.
+
+## 6. Operational Checklist
+
+- Run `python examples/quickstart.py` as a quick smoke test after installation.
+- Build `rust/Cargo.toml` in `--release` mode if running large historical sweeps.
+- Feed objective exports from local trackers (`ActivityWatch`) into `analyze_life_entropy()`.
+- Keep `focus` scores normalized in `[0.0, 1.0]` inside `track_neuroplasticity()`.
+- Never commit personal daily logs or private habit trees inside repository fixtures.
+- Re-verify Rust/Python parity tests whenever modifying entropy or orbit math.
+- Review `recommended_mode` alongside subjective energy/recovery notes.
+- Maintain zero external runtime dependencies in `pyproject.toml`.
+
+## 7. Packaging & Verification Layout
+
+- `pyproject.toml`: Python `>= 3.11` package configuration (`dependencies = []`).
+- `rust/Cargo.toml`: Optional `#![forbid(unsafe_code)]` Pure Safe Rust core crate.
+- `examples/quickstart.py`: Runnable end-to-end example covering all four APIs.
+- `tests/`: Automated unit and parity tests.
+
+## 8. Related Documentation
+
+- [README.md](../README.md) — Quickstart, Python API, and installation.
+- [COMPETITIVE_RESEARCH.md](COMPETITIVE_RESEARCH.md) — Comparison vs `ActivityWatch`, `RescueTime`, `Flowtime`, and `HRV` biofeedback tools.
+
+## 9. Extension Boundaries
+
+- Do **not** expand `neuroflux` into a background OS window-capture daemon; ingest summaries from **`ActivityWatch`** instead.
+- Do **not** claim clinical or medical diagnosis from `track_neuroplasticity()` or `analyze_life_entropy()`.
+- Preserve zero third-party runtime dependencies in `pyproject.toml`.
+- Keep `rust/` strictly `#![forbid(unsafe_code)]`.
+- Keep `0.0 <= normalized_entropy <= 1.0` and `perigee_days >= 1` invariants enforced.
+- Never introduce hidden network calls or cloud telemetry.
+- Verify `examples/quickstart.py` passes on every minor release.
+- Document any new orbit or plasticity constants clearly alongside unit tests.
+- Keep cold Python import time minimal for fast CLI/MCP invocation.
+- Confirm zero personal paths or real daily logs appear in fixtures.
+- Verify Python `3.11+` compatibility across Linux, WSL2, and macOS.
+- Re-check Rust/Python parity after toolchain upgrades.
+
+## Additional Verification Notes
+
+- Confirm `analyze_life_entropy()` returns `0.0` for single-category allocations and approaches `1.0` for uniform allocations.
+- Confirm `evaluate_fractal_habits()` aggregates nested `children` deterministically.
+- Confirm `track_neuroplasticity()` scales `effective_hours` monotonically with `focus`.
+- Confirm `compute_kaizen_orbit()` enforces `perigee_days >= 1` under all inputs.
+- Maintain zero external crates in `rust/Cargo.toml` and zero PyPI runtime deps.
+- Run `cargo test` inside `rust/` after modifying entropy or orbit math.
+- Verify bit-identical parity between Python fallback and Rust core.
+- Keep `examples/quickstart.py` passing on Python `3.11+`.
+- Confirm zero telemetry or network sockets are opened at runtime.
+- Preserve strict MIT licensing across source and documentation.
+- Keep cold startup latency fast for local daily check-in hooks.
+- Re-verify `README.md` examples whenever updating function signatures.
+- Confirm zero personal time logs appear in committed test fixtures.
+- Test boundary inputs (empty dict, zero hours, full completion) in unit tests.
+- Document any new orbit modes explicitly inside `docs/spec.md`.
+- Maintain strict local-first, zero-egress execution posture.

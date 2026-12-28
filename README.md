@@ -25,8 +25,6 @@ cargo build --manifest-path rust/Cargo.toml --release
 
 ## Quickstart
 
-Deterministic `neuroflux` workflows and examples for **Quickstart** are documented below.
-
 ### Python API (`examples/quickstart.py`)
 
 ```python
